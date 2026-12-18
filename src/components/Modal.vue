@@ -1,136 +1,42 @@
-
-<style lang="scss" scoped>
-
-.modal-mask {
-  position: fixed;
-  z-index: 9998;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, .5);
-  display: table;
-  transition: opacity .3s ease;
-}
-
-.modal-wrapper {
-  display: table-cell;
-  vertical-align: middle;
-}
-
-.modal-container {
-  max-width: 800px;
-  width: 100%;
-  margin: 0px auto;
-  padding: 20px 30px;
-  background-color: #fff;
-  border-radius: 2px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .33);
-  transition: all .3s ease;
-  font-family: Helvetica, Arial, sans-serif;
-}
-
-.modal-header h3 {
-  margin-top: 0;
-  color: #42b983;
-}
-
-.modal-body {
-  margin: 20px 0;
-}
-
-/*
- * The following styles are auto-applied to elements with
- * transition="modal" when their visibility is toggled
- * by Vue.js.
- *
- * You can easily play with the modal transition by editing
- * these styles.
- */
-
-.modal-enter {
-  opacity: 0;
-}
-
-.modal-leave-active {
-  opacity: 0;
-}
-
-.modal-enter .modal-container,
-.modal-leave-active .modal-container {
-  -webkit-transform: scale(1.1);
-  transform: scale(1.1);
-}
-
-
-.date{
-  white-space: nowrap;
-}
-
-</style>
-
 <template>
-  <transition name="modal">
-    <div class="modal-mask" @click="$emit('close')">
-      <div class="modal-wrapper">
-        <div class="modal-container" @click.stop>
-
-          <div class="modal-header d-flex justify-content-between">
-            <div>
-            <slot name="header">
-              Gebeurtenis
-            </slot>
-            </div>
-            <div>
-            <strong class="date">
-            <slot name="date">
-              28 juli 2017, 20:00-22:00
-            </slot>
-            </strong>
-            </div>
-          </div>
-
-          <div class="modal-body">
-            <slot name="body">
-              default body
-            </slot>
-          </div>
-
-          <div class="modal-footer d-flex justify-content-between">
-            <div class="font-italic">
-              <slot name="location">
-                  Hilversum
-              </slot>
-              <slot name="calendar">
-                  
-              </slot>
-            </div>
-            <div>
-              <slot name="footer">
-                <button type="button" class="float-right btn btn-primary" @click="$emit('close')">Close</button>
-              </slot>
-            </div>
-          </div>
-        </div>
-      </div>
+  <dialog ref="dialog" class="rc-dialog" :aria-labelledby="'rc-title-' + _uid"
+    @cancel.prevent="$emit('close')" @click.self="$emit('close')">
+    <div>
+      <header :id="'rc-title-' + _uid"><slot name="header"/></header>
+      <strong><slot name="date"/></strong>
+      <section><slot name="body"/></section>
+      <footer>
+        <div><slot name="location"/> <slot name="calendar"/></div>
+        <slot name="footer"><button type="button" autofocus @click="$emit('close')">{{ closeLabel }}</button></slot>
+      </footer>
     </div>
-  </transition>
+  </dialog>
 </template>
 
 <script>
-
-//TODO: implement modal like https://vuejs.org/v2/examples/modal.html
-
 export default {
-  mounted: function () {
-    
-    document.addEventListener("keydown", (e) => {
-      if (e.keyCode == 27) {
-        this.$emit('close');
-      }
-    });
-  }
-
+  props: { closeLabel: { type: String, default: 'Close' } },
+  mounted () { this.$refs.dialog.showModal() },
+  beforeDestroy () { this.$refs.dialog.close() }
 }
-
 </script>
+
+<style>
+.rc-dialog {
+  width: min(420px, 90vw);
+  border: none;
+  padding: 0;
+  color: #172941;
+  border-radius: 16px;
+  box-shadow: 0 15px 70px #11234133;
+  font: 15px/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.rc-dialog::backdrop { background: #10233d66 }
+.rc-dialog > div { padding: 24px }
+.rc-dialog h3 { margin: 0 0 6px; font-size: 21px }
+.rc-dialog strong { color: #3552ac; font-weight: 500 }
+.rc-dialog section { margin: 16px 0; white-space: pre-line }
+.rc-dialog footer { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+.rc-dialog footer button { background: #314db1; color: white; padding: 9px 16px; border: 0; border-radius: 8px; cursor: pointer }
+</style>

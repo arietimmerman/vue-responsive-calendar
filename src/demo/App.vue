@@ -1,82 +1,44 @@
 <template>
-    <div id="app">
-        <responsive-calendar :force-monday-first="true" max-size="l" :events="events" :initial-calendar-information="calendarInformation"></responsive-calendar>
-    </div>
+  <div id="app">
+    <responsive-calendar :events="events" :initial-calendar-information="calendars"
+      :locale="locale" :force-monday-first="true"/>
+  </div>
 </template>
 
 <script>
-
-import Moment from 'moment';
-
-import {
-	extendMoment
-} from 'moment-range';
-
-window.moment = extendMoment(Moment);
-
-var today = new Date();
-
-var events = [];
-
-var calendars = ['example1','example2','example3'];
-
-var titles = ['Football Event','Playing Bingo','Studying','Meeting with John','Meeting with Isabel','Daily Scrum','Preparing presentation','Presenting Something Important','Travel time'];
-
-var locations = ['New York','Amsterdam','Hilversum, Larenseweg 512','2nd floor, Cap Office','Coffeeshop'];
-
-var descriptions = ['Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.','Sed ut perspiciatis unde omnis iste natus error','vel illum qui dolorem eum fugiat quo voluptas nulla pariatur','sed quia non numquam','Neque porro quisquam est','Ut enim ad minima veniam.'];
-
-const range = moment.range(moment().subtract(14, 'days'), moment().add(14,'days'));
-
-for (let day of range.by('day')) {
-
-  for(let i = 0; i < Math.floor(Math.random() * 6) + 1;i++){
-
-    var startQ = Math.floor(Math.random() * 24*4) + 1;
-    var endQ = startQ + Math.floor(Math.random() * ((24*4)-startQ) ) + 1;
-
-    events.push(
-      {
-        dateStart: day.clone().add(startQ/4.0*3600,'seconds').toDate(),
-        dateEnd: day.clone().add(endQ/4.0*3600,'seconds').toDate(),
-        styleClass: null,
-        calendarName: calendars[Math.floor(Math.random() * 3)],
-        summary: titles[ Math.floor(Math.random() * titles.length ) ],
-        description: descriptions[ Math.floor(Math.random() * descriptions.length ) ],
-        location: locations[ Math.floor(Math.random() * locations.length ) ]
-      }
-    );
-
-  }
-  
-}
+import moment from 'moment'
 
 export default {
-  mounted: function () {
-    console.log('mounted!');
-  },
-  data: {
-    calendarInformation: {
-      'example1': {
-        name: 'example1',
-        displayName: 'Example Calendar',
-        color: '#de6e4b'
-      },
-      'example2': {
-        name: 'example2',
-        displayName: 'Another One',
-        color: '#7fd1b9'
-      },
-      'example3': {
-        name: 'example3',
-        displayName: 'Important One',
-        color: '#e56399'
-      }
-    },
-
-    events: events
-
+  data () {
+    const events = []
+    const calendars = {
+      team: { displayName: 'Team', color: '#4063d8' },
+      studio: { displayName: 'Studio', color: '#008679' },
+      personal: { displayName: 'Personal', color: '#c05a22' }
+    }
+    const week = moment().startOf('isoWeek')
+    function add (day, hour, duration, calendarName, summary, location) {
+      const start = week.clone().add(day, 'days').add(hour, 'hours')
+      events.push({
+        dateStart: start.toDate(), dateEnd: start.add(duration, 'minutes').toDate(),
+        calendarName, summary, location
+      })
+    }
+    for (let i = -28; i <= 28; i += 7) {
+      add(i, 9, 60, 'team', 'Weekly planning', 'Meeting room 2')
+      add(i, 11, 120, 'studio', 'Prototype review', 'Studio')
+      add(i + 1, 10, 90, 'studio', 'Design workshop', 'Studio')
+      add(i + 1, 14, 60, 'team', 'Client call', 'Online')
+      add(i + 2, 8, 60, 'personal', 'Morning swim', 'City pool')
+      add(i + 2, 11, 120, 'studio', 'Photography', 'Studio')
+      add(i + 2, 12, 60, 'team', 'Lunch', 'Café')
+      add(i + 3, 9, 120, 'team', 'Roadmap', 'Meeting room 1')
+      add(i + 3, 15, 90, 'studio', 'Portfolio review', 'Studio')
+      add(i + 4, 10, 60, 'team', 'Retrospective', 'Online')
+      add(i + 5, 11, 120, 'personal', 'Brunch', 'Market square')
+      add(i + 6, 9, 90, 'personal', 'Trail run', 'Park')
+    }
+    return { events, calendars, locale: navigator.language }
   }
 }
-
 </script>

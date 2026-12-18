@@ -1,0 +1,129 @@
+.rc {
+  --line: #e3e8f0;
+  --blue: #324fc2;
+  --gutter: 74px;
+  container-type: inline-size;
+  height: 100%;
+  min-height: 340px;
+  color: #182942;
+  background: white;
+  font: 14px/1.4 system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+.rc *, .rc *::before { box-sizing: border-box }
+.rc button {
+  appearance: none;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  border: 0;
+  font: inherit;
+  padding: 0;
+  min-width: 0;
+}
+.rc button:hover { background-color: #edf2ff; color: #203d9a }
+.rc button:focus-visible { outline: 2px solid #1343b6; outline-offset: -2px; z-index: 1 }
+.rc-toolbar, .rc-nav, .rc-tabs { display: flex; align-items: center; gap: 4px }
+.rc-toolbar { gap: 12px; padding: 16px; flex-wrap: wrap }
+.rc-toolbar button { border-radius: 7px; height: 36px; padding: 0 13px; font-weight: 550 }
+.rc-toolbar .rc-filter, .rc-nav button { border: 1px solid #d6deea }
+.rc-toolbar .rc-filter { display: grid; place-items: center; padding: 0; width: 36px }
+.rc-nav button + button { font: 24px/1 system-ui; width: 35px; padding: 0 0 4px }
+.rc-range { flex: 1; font-size: 20px; letter-spacing: -.03em; text-align: center; white-space: nowrap }
+.rc-tabs { border-radius: 10px; padding: 3px; background: #eff2f8; color: #506078 }
+.rc-tabs [aria-pressed=true] { background: white; color: var(--blue); box-shadow: 0 1px 4px #19284329 }
+.rc-body { flex: 1; min-height: 0; border-top: 1px solid var(--line); touch-action: pan-y pinch-zoom }
+.rc-month {
+  display: grid;
+  height: 100%;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: 32px;
+  grid-auto-rows: minmax(137px, 1fr);
+  overflow: auto;
+}
+.rc-weekday, .rc-head button { font-size: 12px; font-weight: 600; color: #596a84; text-align: center }
+.rc-weekday { background: #f7f9fc; padding: 7px 0; position: sticky; top: 0; z-index: 2 }
+.rc-cell { padding: 4px; border-top: 1px solid var(--line); border-right: 1px solid var(--line) }
+.rc-outside { background: #f8fafc; color: #68778c }
+.rc .rc-date { display: block; font-size: 15px; font-weight: 600; width: 30px; line-height: 30px; border-radius: 50%; text-align: center }
+.rc .rc-date[aria-current] { color: white; background: var(--blue) }
+.rc .rc-more { font-size: 12px; color: var(--blue); width: 100%; font-weight: bold }
+.rc-schedule { height: 100%; display: flex; flex-direction: column }
+.rc-head, .rc-grid { display: flex }
+.rc-head { padding-left: var(--gutter); border-bottom: 1px solid var(--line) }
+.rc-head button { flex: 1; padding: 8px 0 }
+.rc-head .rc-date { margin: 3px auto 0; color: #182942; font-size: 18px }
+.rc-scroll { overflow: auto; flex: 1 }
+.rc-hours { flex: 0 0 var(--gutter); font-size: 11px; color: #596a84; text-align: right }
+.rc-hours div { height: 64px; padding: 3px 7px 0 0 }
+.rc-column {
+  flex: 1;
+  position: relative;
+  border-left: 1px solid var(--line);
+  background: repeating-linear-gradient(to bottom, transparent 0 31px, #f3f5fa 31px 32px, transparent 32px 63px, var(--line) 63px 64px);
+}
+.rc-today { background-color: #f8faff }
+.rc .rc-event {
+  --rc-color: #375bd0;
+  display: block;
+  background: #edf2ff;
+  background: color-mix(in srgb, var(--rc-color) 12%, white);
+  color: #192b47;
+  box-shadow: inset 3px 0 var(--rc-color);
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-size: 12px;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rc .rc-event:hover { filter: brightness(.95) }
+.rc-cell .rc-event { margin-top: 2px; width: 100%; height: 23px }
+.rc-column .rc-event {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border: 1px solid white;
+  padding-block: 4px;
+}
+.rc-event b, .rc-event span { flex: none; overflow: hidden; text-overflow: ellipsis }
+.rc-event span { font-size: 11px; color: #40526c }
+.rc-choice { display: flex; align-items: center; gap: 8px; padding: 7px 0; cursor: pointer }
+.rc-choice input { width: 18px; height: 18px }
+@container (max-width: 850px) {
+  .rc-toolbar { gap: 8px; padding: 10px }
+  .rc-range { font-size: 16px; white-space: normal }
+  .rc-tabs { order: 2; width: 100% }
+  .rc-tabs button { flex: 1; padding: 0 3px }
+}
+@container (max-width: 560px) {
+  .rc-body { --gutter: 49px }
+  .rc-range { text-align: left; order: -1; line-height: 1.15; font-size: 15px }
+  .rc-nav button:first-child { padding: 0 6px; font-size: 12px }
+  .rc-head button, .rc-weekday { font-size: 10px; overflow: hidden }
+  .rc-hours { font-size: 9px }
+  .rc-hours div { padding-right: 3px }
+  .rc-column .rc-event { padding-inline: 5px 1px; font-size: 11px }
+  .rc-month { grid-auto-rows: minmax(80px, 1fr) }
+  .rc-cell { padding: 3px 0; text-align: center }
+  .rc-cell .rc-date { width: 100%; border-radius: 8px; line-height: 36px }
+  .rc-cell .rc-event { display: inline-block; vertical-align: middle; font-size: 0; width: 11px; height: 11px; padding: 0; margin: 1px; background: var(--rc-color) }
+}
+.rc:is(.max-size-xs, .max-size-s) .rc-toolbar { flex-wrap: wrap; padding: 8px }
+.rc:is(.max-size-xs, .max-size-s) .rc-tabs { width: 100% }
+.rc:is(.max-size-xs, .max-size-s) .rc-tabs button { flex: 1 }
+.rc-agenda { display: none; height: 100%; overflow: auto; padding: 0 12px 12px }
+.rc-agenda .rc-agenda-day { width: 100%; text-align: left; font-weight: 600; padding: 12px 0 }
+.rc-agenda-day[aria-current] { color: var(--blue) }
+.rc-agenda .rc-event { width: 100%; padding: 9px 12px; margin-bottom: 4px; white-space: normal; overflow-wrap: anywhere }
+.rc-agenda b, .rc-agenda span { display: block; font-size: 13px }
+.rc-agenda b { font-size: 14px; margin-bottom: 2px }
+@container (max-width: 560px) {
+  .rc-agenda { display: block }
+  .rc-agenda + .rc-schedule { display: none }
+}
+.rc:is(.max-size-xs, .max-size-s) .rc-agenda { display: block }
+.rc:is(.max-size-xs, .max-size-s) .rc-agenda + .rc-schedule { display: none }

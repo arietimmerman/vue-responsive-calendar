@@ -11,16 +11,20 @@
 
     <div id="app">
 
-      <responsive-calendar-modal></responsive-calendar-modal>
+      <button @click="open = true">Show details</button>
+      <responsive-calendar-modal v-if="open" @close="open = false">
+        <h3 slot="header">Team meeting</h3>
+        <span slot="location">Meeting room 2</span>
+      </responsive-calendar-modal>
 
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/2.4.2/vue.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/2.7.16/vue.min.js"></script>
     <script src="../dist/vue-responsive-calendar.browser.js"></script>
 
     <script>
 const app = new Vue({
-    el: '#app'
+    el: "#app", data: { open: true }
 });
     </script>
 
