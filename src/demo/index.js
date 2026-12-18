@@ -1,14 +1,6 @@
-//TODO: Only use polyfill if needed
-import "babel-polyfill";
+import Vue from 'vue'
+import App from './App.vue'
+import ResponsiveCalendar from '../index'
 
-import Vue from 'vue';
-import vueApp from './App.vue'
-
-import ResponsiveCalendar from '../index';
-
-
-Vue.use(ResponsiveCalendar);
-
-
-new Vue(vueApp).$mount('#app')
-
+Vue.use(ResponsiveCalendar)
+new Vue(App).$mount('#app')
